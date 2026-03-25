@@ -4,7 +4,7 @@ public class Main {
         System.out.println("Задание номер 1");
         int firstFriday = 5;
         for (int i = 1; i <= 31; i++) {
-            if (i % 7 == 0)
+            if (i % 7 == firstFriday % 7)
                 System.out.println("Сегодня пятница " + i + ".06.2021. Необходимо подготовить отчет");
         }
         // Задание номер 2
@@ -22,15 +22,15 @@ public class Main {
         int run = 500;
         System.out.println("Гонка началась");
         for (int i = 0; distance1 > 0; i++) {
-            distance1 = distance1 - run;
             System.out.println("Держись осталось " + distance1 + " метров!");
+            distance1 = distance1 - run;
         }
         System.out.println("Гонка закончилась!");
         // Задание номер 3
         System.out.println("Задание номер 3");
         int money = 10_000;
         int day = 0;
-        while (money > 0) {
+        while (money > 100) {
             day++;
             if (day % 5 == 0)
                 continue;
@@ -40,8 +40,7 @@ public class Main {
         // For
         int cash = 10_000;
         int days = 0;
-        int i = 0;
-        for (; cash > 0; i++) {
+        for (; cash > 100;) {
             days++;
             if (days % 5 == 0)
                 continue;
@@ -65,35 +64,35 @@ public class Main {
             if (total >= 12_000_000) {
                 break;
             }
+        }
 
 
-            // Задание номер 5
-            System.out.println("Задание номер 5");
+        // Задание номер 5
+        System.out.println("Задание номер 5");
 
-            int charge = 20;
-            int minute = 0;
-            int overheats = 0;
+        int charge = 20;
+        int minute = 0;
+        int overheats = 0;
 
-            while (charge < 100 && overheats < 3 ) {
-                minute++;
-                charge++;
-                if (minute % 10 == 0) {
-                    overheats++;
-                    System.out.println("Внимание! Перегрев №" + overheats + ". Остываем 2 минуты...");
-                    minute += 2;
-                    continue;
-                }
-                System.out.println("Минута " + minute + ": Заряд " + charge + "%");
+        while (charge < 100 && overheats < 3) {
+            minute++;
+            if (minute % 10 == 0) {
+                overheats++;
+                System.out.println("Внимание! Перегрев №" + overheats + ". Остываем 2 минуты...");
+                minute += 2;
+                continue;
             }
-            if (overheats >= 3){
-                System.out.println("Зарядка прервана: критический перегрев!");
-            } else {
-                System.out.println("Зарядка окончена. Итоговое время: " + minute + " мин.");
-            }
-
-
+            System.out.println("Минута " + minute + ": Заряд " + charge + "%");
+            charge++;
+        }
+        if (overheats >= 3) {
+            System.out.println("Зарядка прервана: критический перегрев!");
+        } else {
+            System.out.println("Зарядка окончена. Итоговое время: " + minute + " мин.");
         }
 
 
     }
+
+
 }
