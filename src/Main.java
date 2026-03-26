@@ -30,7 +30,7 @@ public class Main {
         System.out.println("Задание номер 3");
         int money = 10_000;
         int day = 0;
-        while (money > 100) {
+        while (money >= 100) {
             day++;
             if (day % 5 == 0)
                 continue;
@@ -74,16 +74,17 @@ public class Main {
         int minute = 0;
         int overheats = 0;
 
-        while (charge < 100 && overheats < 3) {
+        while (charge < 100 && overheats <= 3) {
             minute++;
             if (minute % 10 == 0) {
                 overheats++;
                 System.out.println("Внимание! Перегрев №" + overheats + ". Остываем 2 минуты...");
                 minute += 2;
+
                 continue;
             }
+            charge += 2;
             System.out.println("Минута " + minute + ": Заряд " + charge + "%");
-            charge++;
         }
         if (overheats >= 3) {
             System.out.println("Зарядка прервана: критический перегрев!");
